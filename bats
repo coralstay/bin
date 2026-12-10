@@ -1,0 +1,1 @@
+../opensource/in-use/bats-core/current/bin/bats

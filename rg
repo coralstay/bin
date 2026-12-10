@@ -1,0 +1,1 @@
+../opensource/in-use/ripgrep/current/bin/rg
