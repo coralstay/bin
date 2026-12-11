@@ -20,7 +20,7 @@ updated_date: '2026-12-10'
 | :--- | :--- |
 | **1. 왜 필요한가 (`Why`)** | 20여 개 하위 저장소(`dev-tools/*`, `freeride/*`, `coralstay-software-factory/*`, `opensource/in-use/*`)마다 실행 스크립트 경로가 흩어져 있으면 `PATH`가 오염되고 시스템 전역 Homebrew 바이너리와 버전이 섞이는 드리프트가 발생합니다. |
 | **2. 어떻게 동작하는가 (`How`)** | 모든 실행 진입점을 `~/githubs/bin/<명령>` 아래 **POSIX 상대 심볼릭 링크(`120000` Git tree entry)** 하나로 모으고, 사용자 홈 `~/.local/bin/<명령>`은 오직 `~/githubs/bin/<명령>`만을 가리키도록 단일 허브(`R1`·`R2` 불변식)로 연결합니다. |
-| **3. 무엇으로 확인하는가 (`Verify`)** | `dev-toolchain workspace status` 및 `dev-toolchain workspace tools status` 실행 시 57개 심볼릭 링크 대상·깨진 링크(`DANGLING`)·공급자 불일치 `0건`(`exit 0`)으로 확인합니다. |
+| **3. 무엇으로 확인하는가 (`Verify`)** | `dev-toolchain workspace status`, `dev-toolchain workspace tools status`, `dev-toolchain workspace tools audit` 실행 시 57개 심볼릭 링크 정합성·미분류 CLI 후보·`bin/README.md` 드리프트 `0건`(`exit 0`)으로 확인합니다. |
 | **4. 적용 경계 및 한계 (`Limit`)** | 이 저장소는 바이너리 본체를 복제해 담지 않고 **상대 심볼릭 링크만 Git으로 추적**합니다. 따라서 단독 클론만으로는 실행되지 않으며, 상위 `~/githubs` 배치(`dev-toolchain workspace bootstrap` 및 `dev-toolchain sync`)가 함께 구성되어야 대상 실행 파일이 연결됩니다. 문서 파일(`README.md`, `LICENSE`)은 `PATH` 명령 탐색에 걸리지 않도록 비실행(`0644`) 모드로 유지합니다. |
 
 ---
@@ -35,7 +35,7 @@ updated_date: '2026-12-10'
 | `central-docs` | `../dev-tools/central-docs-collector/central-docs-collector.py` | 전 채널 프롬프트·결정·커밋 다계층 PII 정화 수집기 |
 | `check` | `../dev-tools/omnivim/bin/check` | 헤드리스 Neovim `0.1초` 바이트 `diff` 결정론적 채점기 |
 | `cli-audit` | `../dev-tools/engineering-baselines/cli-audit.py` | POSIX·GNU·`NO_COLOR`·`sysexits`·Agent-Ergonomic CLI 블랙박스 계약 감사기 |
-| `dev-toolchain` | `../dev-tools/dev-toolchain/install.sh` | 언어 런타임(`asdf`)·`@oss` 48종 번들·워크스페이스 심링크/담당 매니저 |
+| `dev-toolchain` | `../dev-tools/dev-toolchain/install.sh` | 언어 런타임(`asdf`)·`@oss` 48종 번들·워크스페이스 심링크/담당·다중 저장소 런타임(`runtime`)·역방향 CLI 감사(`tools audit`) 매니저 |
 | `dev-toolchain-uninstall` | `../dev-tools/dev-toolchain/uninstall.sh` | `dev-toolchain` 관리 심링크 및 런타임 정리 스크립트 |
 | `doctree` | `../freeride/doctree/.venv/bin/doctree` | 도서 대장 3-Way 동기화·PDF 위협 감사·OCR/VLM·카타 스캐폴딩 컨트롤러 |
 | `git-commit-tool` | `../coralstay-software-factory/components/coding-agent-git-commit-tool/install.sh` | `prepare-commit-msg` 기반 태스크·에이전트 프로비넌스 트레일러 훅 설치기 |
