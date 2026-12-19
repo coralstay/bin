@@ -1,9 +1,12 @@
 {
   "include": [
-    "README.md"
+    "README.md",
+    "docs/**/*.md"
   ],
   "exclude": [
-    ".docsync/**",
+    "docs/docsync/facts.v1.json",
+    "docs/docsync/evidence.v1.json",
+    "docs/.legacy/**",
     "**/.legacy/**",
     "**/*.legacy"
   ]
