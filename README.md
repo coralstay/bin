@@ -1,16 +1,16 @@
 ---
 title: bin
-description: ~/githubs 워크스페이스 횡단 공통 CLI 진입점 허브 (~/githubs 저장소 자체 제작 도구 17종 + 외부 @oss·시스템 번들 도구 39종 POSIX 상대 심볼릭 링크 저장소)
+description: ~/githubs 워크스페이스 횡단 공통 CLI 진입점 허브 (~/githubs 저장소 자체 제작 도구 19종 + 외부 @oss·시스템 번들 도구 39종 POSIX 상대 심볼릭 링크 저장소)
 authors: [coralstay]
 license: AGPL-3.0-only
 status: draft
 created_date: '2026-12-10'
-updated_date: '2026-12-17'
+updated_date: '2026-12-19'
 ---
 
 # bin (`~/githubs/bin`)
 
-`~/githubs` 워크스페이스 전역에서 저장소 종류와 무관하게 가로질러 쓰는 **총 56종의 공통 CLI 명령(`~/githubs` 저장소 자체 제작 도구 `17종` + 버전 고정 외부 `@oss`/시스템 번들 도구 `39종`)** 을 단일 디렉터리 상대 심볼릭 링크로 묶어 관리하는 통합 실행 허브 저장소입니다. 운영체제·셸 빌트인 명령어(`cd`, `pwd`, `grep`, `awk`, `sed`, `git`, `python3` 등)는 심볼릭 링크로 복제하지 않으며 `cli-catalog list --kind builtin`으로 명확히 구분해 조회합니다.
+`~/githubs` 워크스페이스 전역에서 저장소 종류와 무관하게 가로질러 쓰는 **총 58종의 공통 CLI 명령(`~/githubs` 저장소 자체 제작 도구 `19종` + 버전 고정 외부 `@oss`/시스템 번들 도구 `39종`)** 을 단일 디렉터리 상대 심볼릭 링크로 묶어 관리하는 통합 실행 허브 저장소입니다. 운영체제·셸 빌트인 명령어(`cd`, `pwd`, `grep`, `awk`, `sed`, `git`, `python3` 등)는 심볼릭 링크로 복제하지 않으며 `cli-catalog list --kind builtin`으로 명확히 구분해 조회합니다.
 
 ---
 
@@ -20,12 +20,12 @@ updated_date: '2026-12-17'
 | :--- | :--- |
 | **1. 왜 필요한가 (`Why`)** | 여러 저장소(`dev-tools/*`, `coralstay-software-factory/*`, `opensource/in-use/*`)마다 공통 실행 스크립트 경로가 흩어져 있으면 `PATH`가 오염되고 시스템 전역 바이너리와 버전이 섞이는 드리프트가 발생합니다. |
 | **2. 어떻게 동작하는가 (`How`)** | 워크스페이스 전역에서 공통으로 쓰는 횡단 CLI 진입점만 `~/githubs/bin/<명령>` 아래 **POSIX 상대 심볼릭 링크(`120000` Git tree entry)** 로 모으고, 사용자 홈 `~/.local/bin/<명령>`은 오직 `~/githubs/bin/<명령>`만을 가리키도록 단일 허브(`R1`·`R2` 불변식)로 연결합니다. |
-| **3. 무엇으로 확인하는가 (`Verify`)** | `dev-toolchain workspace status`, `dev-toolchain workspace tools status`, `dev-toolchain workspace tools audit`, `cli-catalog verify --strict`, `cli-audit --catalog --jobs 4 --timeout 15 --help-contract --broken-pipe --strict` 실행 시 56개 심볼릭 링크 정합성·미분류 CLI 후보·OS 기본 명령 충돌·`bin/README.md`·`bin-cli-catalog.json` 드리프트 `0건` 및 17종 `CLI-01~CLI-09` 전수 통과(`exit 0`)로 확인합니다. |
+| **3. 무엇으로 확인하는가 (`Verify`)** | `dev-toolchain workspace status`, `dev-toolchain workspace tools status`, `dev-toolchain workspace tools audit`, `cli-catalog verify --strict`, `cli-audit --catalog --jobs 4 --timeout 15 --help-contract --broken-pipe --strict` 실행 시 58개 심볼릭 링크 정합성·미분류 CLI 후보·OS 기본 명령 충돌·`bin/README.md`·`bin-cli-catalog.json` 드리프트 `0건` 및 19종 `CLI-01~CLI-09` 전수 통과(`exit 0`)로 확인합니다. |
 | **4. 적용 경계 및 한계 (`Limit`)** | **포함 경계**: 저장소 종류와 무관하게 전역에서 쓰는 `@oss` 공용 도구와 횡단 공학·거버넌스 CLI만 둡니다. 특정 도메인·프로젝트 종속 앱(`freeride` 전용 `doctree` · `hc`, `omnivim` 전용 `omnivim`/`omnivim-ai`/`practice`/`check`/`reset`)은 `workspace/tools-ignore.tsv`에 사유를 명시해 제외하고 각 도메인 경로에서 실행합니다. 이 저장소는 상대 심볼릭 링크만 Git으로 추적하므로 단독 클론만으로는 실행되지 않으며 상위 `~/githubs` 배치(`dev-toolchain workspace bootstrap` · `sync`)가 필요합니다. 문서 파일(`README.md`, `LICENSE`)은 `0644` 비실행 모드로 유지합니다. |
 
 ---
 
-## 2. `~/githubs` 저장소 자체 제작 CLI 진입점 (`17종`, `origin: github-repo`)
+## 2. `~/githubs` 저장소 자체 제작 CLI 진입점 (`19종`, `origin: github-repo`)
 
 | 명령 (`bin/*`) | 상대 심볼릭 링크 대상 | 소속 저장소 및 역할 |
 | :--- | :--- | :--- |
@@ -35,9 +35,11 @@ updated_date: '2026-12-17'
 | `central-docs` | `../dev-tools/central-docs-collector/central-docs-collector.py` | 전 채널 프롬프트·결정·커밋 다계층 PII 정화 수집기 |
 | `ck` | `../session-checkpoints/ckpt.py` | 전 저장소 에이전트 세션 체크포인트 3명령(`ls`·`go`·`save`) 및 프로그래머블 파이프 CLI |
 | `cli-audit` | `../dev-tools/engineering-baselines/cli-audit.py` | POSIX·GNU·`NO_COLOR`·JSON Schema 2020-12·표준 도움말·닫힌 파이프 블랙박스 계약 감사기 (`CLI-01`~`CLI-09`) |
-| `cli-catalog` | `../dev-tools/engineering-baselines/cli-catalog.py` | `~/githubs/bin` 56종 명령 단일 정본 카탈로그(`bin-cli-catalog.json`)·파이프 조합·JSON 스키마 조회기 |
+| `cli-catalog` | `../dev-tools/engineering-baselines/cli-catalog.py` | `~/githubs/bin` 58종 명령 단일 정본 카탈로그(`bin-cli-catalog.json`)·파이프 조합·JSON 스키마 조회기 |
+| `cli-matrix` | `../dev-tools/engineering-baselines/cli-matrix.py` | 에이전트 매 턴 명령어 실행 매트릭스·스냅샷(`NDJSON`) 기록 및 실험 루브릭 자동 채점기 |
 | `dev-toolchain` | `../dev-tools/dev-toolchain/install.sh` | 언어 런타임(`asdf`)·`@oss` 46종 번들·워크스페이스 심링크/담당·다중 저장소 런타임(`runtime`)·역방향 CLI 감사(`tools audit`) 매니저 |
 | `dev-toolchain-uninstall` | `../dev-tools/dev-toolchain/uninstall.sh` | `dev-toolchain` 관리 심링크 및 런타임 정리 스크립트 |
+| `docsync` | `../docsync/docsync.py` | 오프라인 결정론적 다중 저장소 문서일치·사실 원장(`facts.v1.json`)·마커 슬롯·주장 린트·`SVG` 배지·`.legacy` 아카이브 엔진 |
 | `eng-standards` | `../dev-tools/engineering-standards/eng-standards.py` | SWEBOK·PMBOK·ISO 29119·ISTQB·IEEE 1012·OWASP ASVS 표준 문서·템플릿 조회·검색·검증기 |
 | `git-commit-tool` | `../coralstay-software-factory/components/coding-agent-git-commit-tool/install.sh` | `prepare-commit-msg` 기반 태스크·에이전트 프로비넌스 트레일러 훅 설치기 |
 | `krayctl` | `../dev-tools/ebpf-wire-to-code-tracer/krayctl` | `L2 XDP ~ L7 Uprobe` 커널 eBPF 나노초 지연 추적 컨트롤러 |
