@@ -39,7 +39,7 @@ updated_date: '2026-12-19'
 | `cli-matrix` | `../dev-tools/engineering-baselines/cli-matrix.py` | 에이전트 매 턴 명령어 실행 매트릭스·스냅샷(`NDJSON`) 기록 및 실험 루브릭 자동 채점기 |
 | `dev-toolchain` | `../dev-tools/dev-toolchain/install.sh` | 언어 런타임(`asdf`)·`@oss` 46종 번들·워크스페이스 심링크/담당·다중 저장소 런타임(`runtime`)·역방향 CLI 감사(`tools audit`) 매니저 |
 | `dev-toolchain-uninstall` | `../dev-tools/dev-toolchain/uninstall.sh` | `dev-toolchain` 관리 심링크 및 런타임 정리 스크립트 |
-| `docsync` | `../docsync/docsync.py` | 오프라인 결정론적 다중 저장소 문서일치·사실 원장(`facts.v1.json`)·마커 슬롯·주장 린트·`SVG` 배지·`.legacy` 아카이브 엔진 |
+| `docsync` | `../docsync/docsync.py` | 오프라인 결정론적 프로젝트 유형별 문서 매트릭스·`README` 5단 포맷 검증·스캐폴딩·구조화 사실 원장·`SVG` 배지 엔진 |
 | `eng-standards` | `../dev-tools/engineering-standards/eng-standards.py` | SWEBOK·PMBOK·ISO 29119·ISTQB·IEEE 1012·OWASP ASVS 표준 문서·템플릿 조회·검색·검증기 |
 | `git-commit-tool` | `../coralstay-software-factory/components/coding-agent-git-commit-tool/install.sh` | `prepare-commit-msg` 기반 태스크·에이전트 프로비넌스 트레일러 훅 설치기 |
 | `krayctl` | `../dev-tools/ebpf-wire-to-code-tracer/krayctl` | `L2 XDP ~ L7 Uprobe` 커널 eBPF 나노초 지연 추적 컨트롤러 |
