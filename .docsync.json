@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "repository": "coralstay/bin",
+  "mode": "tool",
+  "facts_output": ".docsync/facts.v1.json",
+  "evidence_output": ".docsync/evidence.v1.json",
+  "verification_doc": ".docsync/VERIFICATION.md",
+  "legacy_dir": ".legacy",
+  "claim_lint": {
+    "files": [
+      "README.md"
+    ],
+    "check_relative_links": true,
+    "check_make_targets": false,
+    "check_format_spec": true
+  }
+}
