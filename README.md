@@ -66,7 +66,7 @@ bin/
 | `eng-standards` | `../dev-tools/engineering-standards/eng-standards.py` | SWEBOK·PMBOK·ISO 29119·ISTQB·IEEE 1012·OWASP ASVS 표준 문서·템플릿 조회·검색·검증기 |
 | `git-commit-tool` | `../coralstay-software-factory/components/coding-agent-git-commit-tool/install.sh` | `prepare-commit-msg` 기반 태스크·에이전트 프로비넌스 트레일러 훅 설치기 |
 | `krayctl` | `../dev-tools/ebpf-wire-to-code-tracer/krayctl` | `L2 XDP ~ L7 Uprobe` 커널 eBPF 나노초 지연 추적 컨트롤러 |
-| `refactor-selector` | `../dev-tools/refactor-selector/refactor-selector.py` | 13개 언어·8개 프레임워크·PostgreSQL 단일 고정 순서 강제 기계적 리팩토링 전략 선택기·검증기 |
+| `mechanical-refactor` | `../dev-tools/mechanical-refactor/mechanical-refactor.py` | 기계적 리팩토링(Mechanical Refactoring) 전용 13개 언어·8개 프레임워크·PostgreSQL 단일 고정 순서 강제 전략 선택·검증기 (도메인 리팩토링 제외) |
 | `req-lint` | `../dev-tools/requirements-engineering/req-lint.py` | `ISO/IEC/IEEE 29148` · `RFC 2119` · `EARS` 요구사항 명세 및 양방향 추적성 매트릭스 린터 |
 | `source-header` | `../dev-tools/source-header/source-header.py` | 23종 확장자 SPDX·YAML 머리말 및 `[왜·동작·확인·한계]` 4절 주석 린터 |
 | `troubleshooting` | `../troubleshooting/troubleshooting.py` | 근본 원인 분석 기록(`troubleshooting-N.md`)·재현 폴더 조회·검색·검증·스캐폴딩 도구 |
