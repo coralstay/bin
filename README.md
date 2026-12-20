@@ -65,7 +65,7 @@ bin/
 | `docsync` | `../docsync/docsync.py` | 오프라인 결정론적 프로젝트 유형별 문서 매트릭스·`README` 5단 포맷 검증·스캐폴딩·구조화 사실 원장·`SVG` 배지 엔진 |
 | `eng-standards` | `../dev-tools/engineering-standards/eng-standards.py` | SWEBOK·PMBOK·ISO 29119·ISTQB·IEEE 1012·OWASP ASVS 표준 문서·템플릿 조회·검색·검증기 |
 | `git-commit-tool` | `../coralstay-software-factory/components/coding-agent-git-commit-tool/install.sh` | `prepare-commit-msg` 기반 태스크·에이전트 프로비넌스 트레일러 훅 설치기 |
-| `krayctl` | `../dev-tools/ebpf-wire-to-code-tracer/krayctl` | `L2 XDP ~ L7 Uprobe` 커널 eBPF 나노초 지연 추적 컨트롤러 |
+| `krayctl` | `../dev-tools/ebpf-wire-to-code-tracer/bin/kray` | `L2 XDP ~ L7 Uprobe` 커널 eBPF 나노초 지연 추적 컨트롤러 |
 | `refactoring-domain` | `../dev-tools/refactoring-domain/refactoring-domain.py` | 반례 주도 이중 진화 루프 기반 도메인 로직 리팩토링(Domain Refactoring) 보편 검증 명령줄 인터페이스 |
 | `refactoring-mechanical` | `../dev-tools/refactoring-mechanical/refactoring-mechanical.py` | 기계적 리팩토링(Mechanical Refactoring) 전용 13개 언어·8개 프레임워크·PostgreSQL 단일 고정 순서 강제 전략 선택·검증기 (도메인 리팩토링 제외) |
 | `req-lint` | `../dev-tools/requirements-engineering/req-lint.py` | `ISO/IEC/IEEE 29148` · `RFC 2119` · `EARS` 요구사항 명세 및 양방향 추적성 매트릭스 린터 |
